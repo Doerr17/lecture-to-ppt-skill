@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-22",
+  "pptx": "style-preview.pptx",
+  "pptx_sha256": "efad24850c3d2c54979929f19f1c4c48e284bf4e0152261d4fbc8b100865dd2f",
+  "automatic_check": {
+    "structure": "passed",
+    "render": "passed",
+    "semantic_review": "requires_agent_review",
+    "evidence_review": "requires_agent_review",
+    "visual_review": "requires_agent_review",
+    "pptx_sha256": "efad24850c3d2c54979929f19f1c4c48e284bf4e0152261d4fbc8b100865dd2f",
+    "errors": [],
+    "warnings": []
+  },
+  "render_summary": {
+    "rendered_slides": 9,
+    "text_shapes_checked": 89,
+    "overflow_count": 0
+  },
+  "renderer": "Microsoft PowerPoint COM",
+  "agent_review": {
+    "semantic": "passed for the seven-paragraph workflow demonstration",
+    "evidence": "Reference layout and local workflow documents verified; no research-paper retrieval exercise was performed",
+    "visual": "All nine slide PNGs inspected individually; revised loop slide inspected again after final rebuild",
+    "limitations": "Table text checks compare extents, not absolute cell coordinates; scientific correctness remains an agent review task"
+  },
+  "regression_tests": {
+    "command": "python -X utf8 -m unittest discover -s tests -v",
+    "passed": 10,
+    "failed": 0
+  },
+  "negative_powerpoint_test": {
+    "case": "table expands beyond slide on open",
+    "expected": "failed",
+    "actual": "failed",
+    "overflow_count": 1
+  }
+}

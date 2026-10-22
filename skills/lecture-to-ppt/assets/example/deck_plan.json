@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "source_units": "source_units.json",
+  "author": "Style and workflow preview",
+  "date": "2026-10-22",
+  "sections": [
+    {
+      "id": "planning",
+      "title": "From lecture to a slide plan",
+      "description": "Preserve meaning and establish the sequence."
+    },
+    {
+      "id": "visuals",
+      "title": "Choose the visual form",
+      "description": "Reference layouts and editable comparison tables."
+    },
+    {
+      "id": "review",
+      "title": "Review and revise",
+      "description": "Check structure, meaning, evidence and readability."
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "description": "Materials used in this style preview."
+    }
+  ],
+  "slides": [
+    {
+      "id": "S01",
+      "kind": "cover",
+      "title": "From Lecture to Presentation",
+      "subtitle": "A reusable academic slide workflow",
+      "source_ids": [
+        "P0001"
+      ]
+    },
+    {
+      "id": "S02",
+      "kind": "outline",
+      "title": "Outline",
+      "source_ids": []
+    },
+    {
+      "id": "S03",
+      "kind": "bullets",
+      "section": "planning",
+      "title": "One slide answers one main question",
+      "source_ids": [
+        "P0002"
+      ],
+      "refs": [
+        "R2"
+      ],
+      "bullets": [
+        "Preserve the original lecture before summarizing",
+        "Group ideas by their role in the argument",
+        "Keep necessary conditions visible on the slide",
+        "Place detailed explanations in speaker notes"
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "flow",
+      "section": "planning",
+      "title": "Plan the content before drawing the slides",
+      "source_ids": [
+        "P0003"
+      ],
+      "refs": [
+        "R2"
+      ],
+      "nodes": [
+        {
+          "id": "read",
+          "label": "Read",
+          "detail": "Preserve source units",
+          "box": [
+            0.9,
+            2.4,
+            2.55,
+            2.0
+          ],
+          "emphasis": false
+        },
+        {
+          "id": "plan",
+          "label": "Plan",
+          "detail": "One question per slide",
+          "box": [
+            3.9,
+            2.4,
+            2.55,
+            2.0
+          ],
+          "emphasis": false
+        },
+        {
+          "id": "evidence",
+          "label": "Find evidence",
+          "detail": "Track claims and figures",
+          "box": [
+            6.9,
+            2.4,
+            2.55,
+            2.0
+          ],
+          "emphasis": false
+        },
+        {
+          "id": "draw",
+          "label": "Draw",
+          "detail": "Editable native objects",
+          "box": [
+            9.9,
+            2.4,
+            2.55,
+            2.0
+          ],
+          "emphasis": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "e0",
+          "from": "read",
+          "to": "plan",
+          "points": [
+            [
+              3.4499999999999997,
+              3.4
+            ],
+            [
+              3.9,
+              3.4
+            ]
+          ]
+        },
+        {
+          "id": "e1",
+          "from": "plan",
+          "to": "evidence",
+          "points": [
+            [
+              6.449999999999999,
+              3.4
+            ],
+            [
+              6.9,
+              3.4
+            ]
+          ]
+        },
+        {
+          "id": "e2",
+          "from": "evidence",
+          "to": "draw",
+          "points": [
+            [
+              9.45,
+              3.4
+            ],
+            [
+              9.9,
+              3.4
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "kind": "figure",
+      "section": "visuals",
+      "title": "Use the reference as a visual specification",
+      "source_ids": [
+        "P0004"
+      ],
+      "refs": [
+        "R1"
+      ],
+      "asset_id": "A1",
+      "caption": "Provided reference, slide 2 — layout example only",
+      "bullets": [
+        "Gold numbers establish the reading order",
+        "Purple headings identify the main sections",
+        "Gray descriptions add a second level of detail",
+        "Recalculate page ranges for the new deck"
+      ]
+    },
+    {
+      "id": "S06",
+      "kind": "table",
+      "section": "visuals",
+      "title": "Choose the visual form from the relationship",
+      "source_ids": [
+        "P0005"
+      ],
+      "refs": [
+        "R2"
+      ],
+      "columns": [
+        "Content relationship",
+        "Visual form",
+        "Preserve"
+      ],
+      "rows": [
+        [
+          "Steps and dependencies",
+          "Flowchart",
+          "Order, branches, feedback"
+        ],
+        [
+          "Objects with shared criteria",
+          "Comparison table",
+          "Units, conditions, missing values"
+        ],
+        [
+          "Parallel questions",
+          "Cards",
+          "Category boundaries"
+        ]
+      ],
+      "column_widths": [
+        4.0,
+        3.2,
+        4.3
+      ]
+    },
+    {
+      "id": "S07",
+      "kind": "flow",
+      "section": "review",
+      "title": "Review includes an explicit revision loop",
+      "source_ids": [
+        "P0006"
+      ],
+      "refs": [
+        "R2"
+      ],
+      "nodes": [
+        {
+          "id": "build",
+          "label": "Build",
+          "detail": "Draw from the plan",
+          "box": [
+            0.9,
+            2.3,
+            3.0,
+            1.8
+          ]
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "detail": "Check structure and meaning",
+          "box": [
+            5.0,
+            2.3,
+            3.0,
+            1.8
+          ],
+          "emphasis": true
+        },
+        {
+          "id": "deliver",
+          "label": "Deliver",
+          "detail": "Record actual checks",
+          "box": [
+            9.1,
+            2.3,
+            3.0,
+            1.8
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "b-r",
+          "from": "build",
+          "to": "review",
+          "points": [
+            [
+              3.9,
+              3.2
+            ],
+            [
+              5,
+              3.2
+            ]
+          ]
+        },
+        {
+          "id": "r-d",
+          "from": "review",
+          "to": "deliver",
+          "points": [
+            [
+              8,
+              3.2
+            ],
+            [
+              9.1,
+              3.2
+            ]
+          ],
+          "label": "Pass",
+          "label_box": [
+            8.1,
+            2.65,
+            0.9,
+            0.35
+          ]
+        },
+        {
+          "id": "r-b",
+          "from": "review",
+          "to": "build",
+          "points": [
+            [
+              6.5,
+              4.1
+            ],
+            [
+              6.5,
+              5.4
+            ],
+            [
+              2.4,
+              5.4
+            ],
+            [
+              2.4,
+              4.1
+            ]
+          ],
+          "label": "Revise the plan and rebuild",
+          "label_box": [
+            3.0,
+            5.6,
+            4.8,
+            0.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "kind": "cards",
+      "section": "review",
+      "title": "Three questions before delivery",
+      "source_ids": [
+        "P0007"
+      ],
+      "refs": [
+        "R2"
+      ],
+      "cards": [
+        {
+          "title": "01  CONTENT",
+          "body": "Does each slide preserve\nthe intended meaning?"
+        },
+        {
+          "title": "02  EVIDENCE",
+          "body": "Can each key claim\nbe traced to its source?"
+        },
+        {
+          "title": "03  READABILITY",
+          "body": "Has every rendered\nslide been inspected?"
+        }
+      ],
+      "takeaway": "Record what was actually checked.\nA successful script does not prove that a scientific conclusion is correct."
+    },
+    {
+      "id": "S09",
+      "kind": "references",
+      "section": "references",
+      "title": "Reference materials for this preview",
+      "source_ids": [],
+      "groups": [
+        {
+          "title": "Visual reference",
+          "ref_ids": [
+            "R1"
+          ]
+        },
+        {
+          "title": "Workflow specification",
+          "ref_ids": [
+            "R2"
+          ]
+        }
+      ]
+    }
+  ],
+  "omitted": [],
+  "shared_source_reasons": {},
+  "claims": [],
+  "references": [
+    {
+      "id": "R1",
+      "number": 1,
+      "short": "User-provided QMH reference deck, 2026, slide 2.",
+      "full": "QMH. 20261022_sequence_function_pre_QMH.pptx. User-provided reference, 2026-10-22. Slide 2 (outline layout).",
+      "locator": "20261022_sequence_function_pre_QMH.pptx, slide 2; SHA-256 64465293f4c3f80f05c0249eb74241b78cc9af7514e930ccf617905684b0cd04",
+      "status": "verified",
+      "checked_on": "2026-10-22",
+      "verification_note": "Source slide rendered in PowerPoint and visually inspected for layout only; no scientific claim is made from this image."
+    },
+    {
+      "id": "R2",
+      "number": 2,
+      "short": "lecture-to-ppt skill workflow, 2026.",
+      "full": "lecture-to-ppt. Planning, evidence, style and review specifications. Skill package, 2026-10-22.",
+      "locator": "../../SKILL.md",
+      "status": "verified",
+      "checked_on": "2026-10-22",
+      "verification_note": "The preview illustrates the workflow authored in this package; these are procedural design choices, not research findings."
+    }
+  ],
+  "assets": [
+    {
+      "id": "A1",
+      "file": "assets/reference-outline.png",
+      "sha256": "808327b8113954cb5d51b3bb6e20a93d869ae0b7b5b3439965a4ea51293f77ac",
+      "ref_id": "R1",
+      "panel": "slide 2",
+      "caption": "Reference outline layout",
+      "origin": "provided",
+      "usage_basis": "User supplied the deck for style extraction and private skill packaging.",
+      "retrieved_on": "2026-10-22",
+      "modifications": "PowerPoint rendering only; aspect ratio preserved."
+    }
+  ]
+}

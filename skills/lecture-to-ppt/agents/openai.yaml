@@ -1,0 +1,4 @@
+interface:
+  display_name: "讲稿生成学术 PPT · QMH 紫金风格"
+  short_description: "将完整讲稿拆页，生成可编辑学术PPT，并核查文献、备注、图表与版式"
+  default_prompt: "使用 $lecture-to-ppt 将这份完整讲稿制作成 QMH 紫金风格 PPT，自动拆页、匹配文献配图、保留备注，并完成内容与视觉审查。"
