@@ -5,6 +5,7 @@
 ## 顶层字段（schema_version = 1）
 
 - `source_units`：`intake.py` 生成的来源 JSON 路径。
+- `slide_language`：`en`（英文）或 `zh`（中文），省略时默认英文。agent 按此字段撰写并检查所有可见内容；生成器不自动翻译。备注仍保留原文，另需译稿时使用 `notes_extra`。
 - `author`、`date`：用户信息，可省略；日期用实际报告日期。`logo` 可选，只有用户授权的机构图路径。
 - `sections`：顺序数组，元素 `id,title,description`；每章在正文中连续出现。
 - `slides`：最终物理页序。元素的通用字段为 `id,kind,title,section,source_ids,refs`；封面/目录不需要 section；自动生成的目录/文献页可无 source_ids。

@@ -24,6 +24,7 @@ def check_plan(plan, units, base):
     def require(ok,msg):
         if not ok: errors.append(msg)
     require(plan.get('schema_version')==1,'Plan schema_version must be 1')
+    require(plan.get('slide_language','en') in ('en','zh'),'slide_language must be en or zh')
     raw=json.loads((base/plan['source_units']).read_text(encoding='utf-8-sig'))
     canonical=raw['canonical_text']; covered=[0]*len(canonical)
     require(len(units)==len(raw['units']),'Duplicate source unit IDs')

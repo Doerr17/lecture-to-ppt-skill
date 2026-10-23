@@ -31,6 +31,17 @@ class WorkflowTests(unittest.TestCase):
         build(self.plan,self.units,EXAMPLE,self.path)
         self.assertEqual(check_ppt(self.plan,self.units,self.path),[])
 
+    def test_language_selection_preserves_authored_chinese(self):
+        self.plan['slide_language']='zh'
+        self.plan['slides'][0]['title']='讲稿如何转化为演示文稿'
+        self.assertEqual(check_plan(self.plan,self.units,EXAMPLE),([],[]))
+        build(self.plan,self.units,EXAMPLE,self.path)
+        self.assertEqual(check_ppt(self.plan,self.units,self.path),[])
+        title=next(s for s in Presentation(self.path).slides[0].shapes if s.name=='title')
+        self.assertEqual(title.text,'讲稿如何转化为演示文稿')
+        self.plan['slide_language']='unsupported'
+        self.assertTrue(any('slide_language' in e for e in check_plan(self.plan,self.units,EXAMPLE)[0]))
+
     def test_reference_shape_and_title_alignment(self):
         build(self.plan,self.units,EXAMPLE,self.path)
         p=Presentation(self.path)
