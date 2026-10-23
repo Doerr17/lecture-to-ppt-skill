@@ -31,6 +31,18 @@ class WorkflowTests(unittest.TestCase):
         build(self.plan,self.units,EXAMPLE,self.path)
         self.assertEqual(check_ppt(self.plan,self.units,self.path),[])
 
+    def test_reference_shape_and_title_alignment(self):
+        build(self.plan,self.units,EXAMPLE,self.path)
+        p=Presentation(self.path)
+        node=next(s for s in p.slides[3].shapes if s.name.startswith('node:'))
+        node.adjustments[0]=.25
+        title=next(s for s in p.slides[2].shapes if s.name=='title')
+        title.top+=Inches(.2)
+        p.save(self.path)
+        errors=check_ppt(self.plan,self.units,self.path)
+        self.assertTrue(any('flow frame format differs' in x for x in errors))
+        self.assertTrue(any('title not centered' in x for x in errors))
+
     def test_missing_and_duplicate_source(self):
         self.plan['slides'][2]['source_ids']=[]
         self.assertTrue(any('Unassigned' in x for x in check_plan(self.plan,self.units,EXAMPLE)[0]))

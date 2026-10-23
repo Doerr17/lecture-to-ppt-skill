@@ -6,7 +6,17 @@ import json
 from pathlib import Path
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE
-from build_deck import FONT, WIDTH, HEIGHT, load_plan, notes_for, outline_entries
+from pptx.enum.text import MSO_ANCHOR
+from build_deck import FONT, WIDTH, HEIGHT, SHAPE_PRESETS, load_plan, notes_for, outline_entries
+from lxml import etree
+
+
+def reference_style_matches(shape, preset):
+    def signature(el):
+        return (el.tag,tuple(sorted(el.attrib.items())),(el.text or '').strip(),tuple(signature(c) for c in el))
+    actual=[signature(el) for el in shape._element.spPr if etree.QName(el).localname!='xfrm']
+    expected=[signature(etree.fromstring(xml.encode('utf-8'))) for xml in SHAPE_PRESETS[preset]['properties_xml']]
+    return actual==expected
 
 
 def check_plan(plan, units, base):
@@ -69,6 +79,7 @@ def check_plan(plan, units, base):
             a=assets.get(s.get('asset_id'),{})
             require(a.get('ref_id') in s.get('refs',[]),f'{sid}: figure reference missing in page footer')
         if kind=='flow':
+            require(all(n.get('style','card-dark' if n.get('emphasis') else 'card-light') in SHAPE_PRESETS for n in s['nodes']),f'{sid}: unknown reference shape preset')
             nodes={n['id']:n for n in s['nodes']}
             require(len(nodes)==len(s['nodes']),f'{sid}: duplicate node IDs')
             edge_ids=[e['id'] for e in s['edges']]
@@ -140,6 +151,10 @@ def check_ppt(plan,units,path):
         notes=sl.notes_slide.notes_text_frame.text if sl.has_notes_slide else ''
         require(notes==notes_for(s,units),f'{sid}: notes differ from assigned original lecture')
         if s['kind']!='cover':
+            title,bar=shapes.get('title'),shapes.get('title-bar')
+            require(title is not None and bar is not None,f'{sid}: title/bar missing')
+            if title is not None and bar is not None:
+                require(abs((title.top+title.height/2)-(bar.top+bar.height/2))<9144 and title.text_frame.vertical_anchor==MSO_ANCHOR.MIDDLE,f'{sid}: title not centered with left bar')
             require('page-number' in shapes and shapes['page-number'].text==str(page),f'{sid}: stale page number')
             citation='; '.join(refs[k]['short'] for k in s.get('refs',[]))
             require('citation' in shapes and shapes['citation'].text==citation,f'{sid}: footer citation differs from plan')
@@ -181,10 +196,14 @@ def check_ppt(plan,units,path):
                     require(sh is not None and sh.text==f'[{r["number"]}] '+r['full'],f'{sid}: bibliography differs from plan')
         if s['kind']=='cards':
             for j,c in enumerate(s['cards']):
+                panel=shapes.get(f'card:{j}')
+                require(panel is not None and reference_style_matches(panel,'card-light'),f'{sid}: card format differs from reference PPT')
                 for field in ('title','body'):
                     sh=shapes.get(f'card-{field}:{j}')
                     require(sh is not None and sh.text==c[field],f'{sid}: card text differs from plan')
             if s.get('takeaway'):
+                panel=shapes.get('takeaway-box')
+                require(panel is not None and reference_style_matches(panel,'discussion'),f'{sid}: discussion block format differs from reference PPT')
                 sh=shapes.get('takeaway')
                 require(sh is not None and sh.text==s['takeaway'],f'{sid}: takeaway differs from plan')
         if s['kind']=='flow':
@@ -192,6 +211,8 @@ def check_ppt(plan,units,path):
                 sh=shapes.get('node:'+n['id'])
                 require(sh is not None and sh.shape_type==MSO_SHAPE_TYPE.AUTO_SHAPE,f'{sid}: editable node missing')
                 if sh is not None:
+                    preset=n.get('style','card-dark' if n.get('emphasis') else 'card-light')
+                    require(reference_style_matches(sh,preset),f'{sid}: flow frame format differs from reference PPT')
                     require(all(abs(v/914400-w)<.01 for v,w in zip((sh.left,sh.top,sh.width,sh.height),n['box'])),f'{sid}: node geometry differs from plan')
                 for field,prefix in [('label','node-title:'),('detail','node-detail:')]:
                     if n.get(field):

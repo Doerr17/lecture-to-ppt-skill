@@ -1,0 +1,132 @@
+{
+  "source_file": "20261022_sequence_function_pre_QMH.pptx",
+  "source_sha256": "64465293f4c3f80f05c0249eb74241b78cc9af7514e930ccf617905684b0cd04",
+  "presets": {
+    "flow-light": {
+      "source_slide": 4,
+      "source_shape": "Rounded Rectangle 3",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst/></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"F5F2F6\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "F5F2F6",
+      "corner_adjustment": [
+        0.16667
+      ],
+      "text_margins_inches": [
+        0.06,
+        0.03,
+        0.06,
+        0.03
+      ],
+      "vertical_anchor": "MIDDLE (3)"
+    },
+    "flow-dark": {
+      "source_slide": 6,
+      "source_shape": "Rounded Rectangle 2",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst/></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"660874\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "660874",
+      "corner_adjustment": [
+        0.16667
+      ],
+      "text_margins_inches": [
+        0.06,
+        0.03,
+        0.06,
+        0.03
+      ],
+      "vertical_anchor": "MIDDLE (3)"
+    },
+    "card-light": {
+      "source_slide": 7,
+      "source_shape": "node:scale",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst><a:gd name=\"adj\" fmla=\"val 10000\"/></a:avLst></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"F4F1F5\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "F4F1F5",
+      "corner_adjustment": [
+        0.1
+      ],
+      "text_margins_inches": [
+        0.22,
+        0.17,
+        0.22,
+        0.14
+      ],
+      "vertical_anchor": "TOP (1)"
+    },
+    "card-dark": {
+      "source_slide": 14,
+      "source_shape": "node:decision",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst><a:gd name=\"adj\" fmla=\"val 10000\"/></a:avLst></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"660874\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "660874",
+      "corner_adjustment": [
+        0.1
+      ],
+      "text_margins_inches": [
+        0.22,
+        0.17,
+        0.22,
+        0.14
+      ],
+      "vertical_anchor": "TOP (1)"
+    },
+    "card-neutral": {
+      "source_slide": 14,
+      "source_shape": "node:experiment",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst><a:gd name=\"adj\" fmla=\"val 10000\"/></a:avLst></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"EDEDED\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "EDEDED",
+      "corner_adjustment": [
+        0.1
+      ],
+      "text_margins_inches": [
+        0.22,
+        0.17,
+        0.22,
+        0.14
+      ],
+      "vertical_anchor": "TOP (1)"
+    },
+    "discussion": {
+      "source_slide": 15,
+      "source_shape": "take-home",
+      "properties_xml": [
+        "<a:prstGeom xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\" prst=\"roundRect\"><a:avLst><a:gd name=\"adj\" fmla=\"val 10000\"/></a:avLst></a:prstGeom>",
+        "<a:solidFill xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:srgbClr val=\"660874\"/></a:solidFill>",
+        "<a:ln xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"><a:noFill/></a:ln>",
+        "<a:effectLst xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:p=\"http://schemas.openxmlformats.org/presentationml/2006/main\"/>"
+      ],
+      "fill": "660874",
+      "corner_adjustment": [
+        0.1
+      ],
+      "text_margins_inches": [
+        0.22,
+        0.12,
+        0.22,
+        0.14
+      ],
+      "vertical_anchor": "TOP (1)"
+    }
+  }
+}

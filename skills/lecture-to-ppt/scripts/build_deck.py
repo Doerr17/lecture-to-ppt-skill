@@ -3,6 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from PIL import Image
+from lxml import etree
 from pptx import Presentation
 from pptx.util import Inches, Pt
 from pptx.dml.color import RGBColor
@@ -13,6 +14,7 @@ from pptx.oxml.xmlchemy import OxmlElement
 FONT = 'Microsoft YaHei'
 PURPLE, GOLD, INK, GRAY, PALE = '660874', 'A98452', '3D3D3D', '7F7F7F', 'F5F2F6'
 WIDTH, HEIGHT = 13.333333, 7.5
+SHAPE_PRESETS = json.loads((Path(__file__).resolve().parent.parent/'assets/reference-shapes.json').read_text(encoding='utf-8'))['presets']
 
 
 def load_plan(path):
@@ -67,6 +69,21 @@ def box(slide, name, coords, fill=PALE, rounded=True):
     sh._element.spPr.append(OxmlElement('a:effectLst'))
     if rounded:
         sh.adjustments[0] = .10
+    return sh
+
+
+def reference_box(slide, name, coords, preset):
+    sh = box(slide, name, coords)
+    for child in list(sh._element.spPr):
+        if etree.QName(child).localname != 'xfrm':
+            sh._element.spPr.remove(child)
+    for xml in SHAPE_PRESETS[preset]['properties_xml']:
+        sh._element.spPr.append(etree.fromstring(xml.encode('utf-8')))
+    # Reference properties already explicitly define fill, line and an empty effect list.
+    # Remove the default-theme style so it cannot add a shadow or bevel.
+    style = sh._element.find('{http://schemas.openxmlformats.org/presentationml/2006/main}style')
+    if style is not None:
+        sh._element.remove(style)
     return sh
 
 
@@ -135,7 +152,12 @@ def build(plan, units, base, output):
                 put_image(sl,'logo',base/plan['logo'],[9.92,.44,2.76,1.08])
         else:
             box(sl,'title-bar',[.642,.634,.091,.652],PURPLE,False)
-            text(sl,'title',s['title'],[.95,.35,11.8,1.25],29,PURPLE,True)
+            title = text(sl,'title',s['title'],[.95,.335,11.8,1.25],29,PURPLE,True)
+            title.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
+            title.text_frame.margin_top = title.text_frame.margin_bottom = 0
+            for paragraph in title.text_frame.paragraphs:
+                paragraph.space_after = Pt(0)
+                paragraph.line_spacing = 1.0
             line(sl,'footer-rule',(.9,6.95),(12.4,6.95))
             short = '; '.join(refs[k]['short'] for k in s.get('refs',[]))
             text(sl,'citation',short,[.9,7.02,10.7,.32],10,GRAY)
@@ -168,14 +190,15 @@ def build(plan, units, base, output):
         elif kind == 'flow':
             for n in s['nodes']:
                 x,y,w,h=n['box']
-                box(sl,'node:'+n['id'],n['box'],PURPLE if n.get('emphasis') else PALE)
-                color = 'FFFFFF' if n.get('emphasis') else PURPLE
-                text(sl,'node-title:'+n['id'],n['label'],[x+.10,y+.10,w-.20,.60],17,color,True,PP_ALIGN.CENTER)
+                preset = n.get('style','card-dark' if n.get('emphasis') else 'card-light')
+                reference_box(sl,'node:'+n['id'],n['box'],preset)
+                dark = SHAPE_PRESETS[preset]['fill'] == PURPLE
+                text(sl,'node-title:'+n['id'],n['label'],[x+.10,y+.10,w-.20,.60],17,'FFFFFF' if dark else PURPLE,True,PP_ALIGN.CENTER)
                 if n.get('detail'):
-                    text(sl,'node-detail:'+n['id'],n['detail'],[x+.12,y+.77,w-.24,h-.86],13,'FFFFFF' if n.get('emphasis') else GRAY,align=PP_ALIGN.CENTER)
+                    text(sl,'node-detail:'+n['id'],n['detail'],[x+.12,y+.77,w-.24,h-.86],13,'E8DDEB' if dark else GRAY,align=PP_ALIGN.CENTER)
             for e in s['edges']:
                 for k,(a,b) in enumerate(zip(e['points'],e['points'][1:])):
-                    line(sl,f'edge:{e["id"]}:{k}',a,b,'8F6B3E',k==len(e['points'])-2,1.8)
+                    line(sl,f'edge:{e["id"]}:{k}',a,b,GOLD,k==len(e['points'])-2,2.0)
                 if e.get('label'):
                     text(sl,'edge-label:'+e['id'],e['label'],e['label_box'],12.5,GOLD)
         elif kind == 'table':
@@ -204,11 +227,11 @@ def build(plan, units, base, output):
             w=(11.65-.25*(cols-1))/cols
             for j,c in enumerate(cards):
                 x=.9+(j%cols)*(w+.25); y=1.95+(j//cols)*2.22
-                box(sl,f'card:{j}',[x,y,w,2.0])
+                reference_box(sl,f'card:{j}',[x,y,w,2.0],'card-light')
                 text(sl,f'card-title:{j}',c['title'],[x+.14,y+.13,w-.28,.56],14.5,PURPLE,True)
                 text(sl,f'card-body:{j}',c['body'],[x+.14,y+.80,w-.28,1.04],17)
             if s.get('takeaway'):
-                box(sl,'takeaway-box',[.9,4.70,11.65,1.55],PURPLE)
+                reference_box(sl,'takeaway-box',[.9,4.70,11.65,1.55],'discussion')
                 text(sl,'takeaway',s['takeaway'],[1.1,4.90,11.25,1.15],18,'FFFFFF')
         elif kind == 'references':
             for j,g in enumerate(s['groups']):

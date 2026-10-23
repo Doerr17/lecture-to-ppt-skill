@@ -26,7 +26,7 @@
 | figure | bullets、asset_id、caption 可选；图片 ref_id 必须在该页 refs 中 |
 | flow | nodes 与 edges，见下 |
 | table | columns 标题数组、rows 二维数组；column_widths 总和 11.5 英寸；font_size 默认 14，最小 12 |
-| cards | cards=[{title,body}]，1–4 张；takeaway 可选，但不与 4 张卡片同页 |
+| cards | cards=[{title,body}]，1–4 张原稿 card-light 色卡；takeaway 沿用 discussion 横框，不与 4 张卡片同页 |
 | references | groups=[{title,ref_ids}]，最多两组；font_size 默认 12，最小 10；内容多时显式拆多页 |
 
 ## 原生流程图
@@ -35,7 +35,7 @@
 {
   "nodes": [
     {"id":"a", "label":"Input", "detail":"Preserve the source", "box":[0.9,2.3,3.2,1.8]},
-    {"id":"b", "label":"Review", "detail":"Check meaning", "box":[5.0,2.3,3.2,1.8], "emphasis":true}
+    {"id":"b", "label":"Review", "detail":"Check meaning", "box":[5.0,2.3,3.2,1.8]}
   ],
   "edges": [
     {"id":"a-b", "from":"a", "to":"b", "points":[[4.1,3.2],[5.0,3.2]]}
@@ -43,7 +43,7 @@
 }
 ```
 
-box 是 x,y,w,h，points 是折线路径；只有最后一段有箭头。起终点落在对应节点边界，路径避开文字和其他节点；label 需要 label_box。自动检查节点 ID、端点、箭头和实际连接线方向，但避障和语义仍须逐页视觉核查。复杂分支/循环由 agent 明确路径，不能交给程序猜测。
+box 是 x,y,w,h，points 是折线路径；只有最后一段有箭头。节点可指定 `style`：`flow-light`、`flow-dark`、`card-light`、`card-dark`、`card-neutral`；这些预设直接来自参考 PPT。默认 card-light，兼容旧计划中的 emphasis=true 映射为 card-dark，不生成新样式。起终点落在对应节点边界，路径避开文字和其他节点；label 需要 label_box。自动检查节点 ID、端点、箭头、实际连接线方向及形状属性，但避障和语义仍须逐页视觉核查。
 
 ## 计划和绘图边界
 

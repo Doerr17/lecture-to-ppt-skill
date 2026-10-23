@@ -1,14 +1,14 @@
 {
-  "date": "2026-10-22",
+  "date": "2026-10-23",
   "pptx": "style-preview.pptx",
-  "pptx_sha256": "efad24850c3d2c54979929f19f1c4c48e284bf4e0152261d4fbc8b100865dd2f",
+  "pptx_sha256": "3692d33ab03b56932119dfd4881bd1286c6c434ac21f64aafbb4173142ed7fb6",
   "automatic_check": {
     "structure": "passed",
     "render": "passed",
     "semantic_review": "requires_agent_review",
     "evidence_review": "requires_agent_review",
     "visual_review": "requires_agent_review",
-    "pptx_sha256": "efad24850c3d2c54979929f19f1c4c48e284bf4e0152261d4fbc8b100865dd2f",
+    "pptx_sha256": "3692d33ab03b56932119dfd4881bd1286c6c434ac21f64aafbb4173142ed7fb6",
     "errors": [],
     "warnings": []
   },
@@ -21,12 +21,12 @@
   "agent_review": {
     "semantic": "passed for the seven-paragraph workflow demonstration",
     "evidence": "Reference layout and local workflow documents verified; no research-paper retrieval exercise was performed",
-    "visual": "All nine slide PNGs inspected individually; revised loop slide inspected again after final rebuild",
+    "visual": "All eight content pages re-inspected after title centering and reference-shape restoration; unchanged cover retains prior visual review.",
     "limitations": "Table text checks compare extents, not absolute cell coordinates; scientific correctness remains an agent review task"
   },
   "regression_tests": {
     "command": "python -X utf8 -m unittest discover -s tests -v",
-    "passed": 10,
+    "passed": 11,
     "failed": 0
   },
   "negative_powerpoint_test": {
@@ -34,5 +34,56 @@
     "expected": "failed",
     "actual": "failed",
     "overflow_count": 1
-  }
+  },
+  "title_alignment": [
+    {
+      "slide": 2,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 3,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 4,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 5,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 6,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 7,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 8,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    },
+    {
+      "slide": 9,
+      "text_center_pt": 69.1200008392334,
+      "bar_center_pt": 69.11992073059082,
+      "delta_pt": 8.0108642578125e-05
+    }
+  ],
+  "reference_shape_presets_verified": 6
 }

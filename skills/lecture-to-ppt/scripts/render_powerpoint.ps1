@@ -13,7 +13,7 @@ New-Item -ItemType Directory -Path $renderDirectory -Force | Out-Null
 $report = [ordered]@{
     status = 'unavailable'; error = $null; tolerance_pt = 1
     summary = [ordered]@{ rendered_slides = 0; text_shapes_checked = 0; overflow_count = 0 }
-    images = @(); text_bounds = @(); overflow = @()
+    images = @(); text_bounds = @(); overflow = @(); title_alignment = @()
 }
 $application = $null; $presentation = $null; $createdApplication = $false
 try {
@@ -36,6 +36,21 @@ try {
             $slide.Export($imagePath, 'PNG', 1600, $height)
             $report.images += [ordered]@{ slide = $slideIndex; path = $imagePath; width = 1600; height = $height }
             $report.summary.rendered_slides++
+            if ($slideIndex -gt 1) {
+                $titleShape = $null; $barShape = $null; $titleFrame = $null; $titleRange = $null
+                try {
+                    $titleShape = $slide.Shapes.Item('title')
+                    $barShape = $slide.Shapes.Item('title-bar')
+                    $titleFrame = $titleShape.TextFrame2
+                    $titleRange = $titleFrame.TextRange
+                    $textCenter = $titleRange.BoundTop + $titleRange.BoundHeight / 2
+                    $barCenter = $barShape.Top + $barShape.Height / 2
+                    $delta = [Math]::Abs($textCenter - $barCenter)
+                    $alignment = [ordered]@{ slide = $slideIndex; text_center_pt = $textCenter; bar_center_pt = $barCenter; delta_pt = $delta }
+                    $report.title_alignment += $alignment
+                    if ($delta -gt 1) { $report.overflow += [ordered]@{ slide = $slideIndex; textboundshape = 'title'; measurement = 'title_center_mismatch'; delta_pt = $delta } }
+                } finally { Release-Com $titleRange; Release-Com $titleFrame; Release-Com $titleShape; Release-Com $barShape }
+            }
             # Native table cells are separate text frames; inspect them as well.
             for ($tableIndex = 1; $tableIndex -le $slide.Shapes.Count; $tableIndex++) {
                 $tableShape = $null; $table = $null

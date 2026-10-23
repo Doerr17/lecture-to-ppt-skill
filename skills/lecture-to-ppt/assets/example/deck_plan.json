@@ -81,7 +81,8 @@
             2.55,
             2.0
           ],
-          "emphasis": false
+          "emphasis": false,
+          "style": "flow-light"
         },
         {
           "id": "plan",
@@ -93,7 +94,8 @@
             2.55,
             2.0
           ],
-          "emphasis": false
+          "emphasis": false,
+          "style": "flow-light"
         },
         {
           "id": "evidence",
@@ -105,7 +107,8 @@
             2.55,
             2.0
           ],
-          "emphasis": false
+          "emphasis": false,
+          "style": "flow-light"
         },
         {
           "id": "draw",
@@ -117,7 +120,8 @@
             2.55,
             2.0
           ],
-          "emphasis": true
+          "emphasis": true,
+          "style": "flow-dark"
         }
       ],
       "edges": [
@@ -248,7 +252,8 @@
             2.3,
             3.0,
             1.8
-          ]
+          ],
+          "style": "card-neutral"
         },
         {
           "id": "review",
@@ -260,7 +265,8 @@
             3.0,
             1.8
           ],
-          "emphasis": true
+          "emphasis": true,
+          "style": "card-dark"
         },
         {
           "id": "deliver",
@@ -271,7 +277,8 @@
             2.3,
             3.0,
             1.8
-          ]
+          ],
+          "style": "card-light"
         }
       ],
       "edges": [
