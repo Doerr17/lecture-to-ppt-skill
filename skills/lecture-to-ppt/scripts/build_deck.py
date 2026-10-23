@@ -148,6 +148,12 @@ def build(plan, units, base, output):
             text(sl,'title',s['title'],[1,2.25,11.2,1.35],38,PURPLE,True)
             text(sl,'subtitle',s.get('subtitle',''),[1,3.75,11,.65],20)
             text(sl,'presenter','\n'.join(x for x in (plan.get('author'),plan.get('date')) if x),[1,5.15,10,.9],16,GRAY)
+            # Explicitly keep the cover flat, including its title text and accents.
+            for sh in sl.shapes:
+                for style in sh._element.xpath('./p:style'):
+                    sh._element.remove(style)
+                if not sh._element.spPr.xpath('./a:effectLst'):
+                    sh._element.spPr.append(OxmlElement('a:effectLst'))
             if plan.get('logo'):
                 put_image(sl,'logo',base/plan['logo'],[9.92,.44,2.76,1.08])
         else:

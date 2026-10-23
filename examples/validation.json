@@ -1,14 +1,14 @@
 {
   "date": "2026-10-23",
   "pptx": "style-preview.pptx",
-  "pptx_sha256": "3692d33ab03b56932119dfd4881bd1286c6c434ac21f64aafbb4173142ed7fb6",
+  "pptx_sha256": "dfde77f283aa0faa47a1869adc4de1871e43bbc3a656f93788b16f34e19fe792",
   "automatic_check": {
     "structure": "passed",
     "render": "passed",
     "semantic_review": "requires_agent_review",
     "evidence_review": "requires_agent_review",
     "visual_review": "requires_agent_review",
-    "pptx_sha256": "3692d33ab03b56932119dfd4881bd1286c6c434ac21f64aafbb4173142ed7fb6",
+    "pptx_sha256": "dfde77f283aa0faa47a1869adc4de1871e43bbc3a656f93788b16f34e19fe792",
     "errors": [],
     "warnings": []
   },
@@ -21,7 +21,7 @@
   "agent_review": {
     "semantic": "passed for the seven-paragraph workflow demonstration",
     "evidence": "Reference layout and local workflow documents verified; no research-paper retrieval exercise was performed",
-    "visual": "All eight content pages re-inspected after title centering and reference-shape restoration; unchanged cover retains prior visual review.",
+    "visual": "Cover re-rendered and visually inspected after removing theme effect inheritance; content pages retain their prior visual review.",
     "limitations": "Table text checks compare extents, not absolute cell coordinates; scientific correctness remains an agent review task"
   },
   "regression_tests": {
@@ -85,5 +85,11 @@
       "delta_pt": 8.0108642578125e-05
     }
   ],
-  "reference_shape_presets_verified": 6
+  "reference_shape_presets_verified": 6,
+  "cover_flatness": {
+    "checked_elements": 7,
+    "explicit_empty_effects": true,
+    "theme_styles_removed": true,
+    "injected_shadow_rejected": true
+  }
 }

@@ -150,6 +150,13 @@ def check_ppt(plan,units,path):
         require('title' in shapes and shapes['title'].text==s['title'],f'{sid}: title differs from plan')
         notes=sl.notes_slide.notes_text_frame.text if sl.has_notes_slide else ''
         require(notes==notes_for(s,units),f'{sid}: notes differ from assigned original lecture')
+        if s['kind']=='cover':
+            for name in ('cover-band','cover-corner-v','cover-corner-h','cover-accent','title','subtitle','presenter'):
+                sh=shapes.get(name)
+                require(sh is not None,f'{sid}: cover element missing: {name}')
+                if sh is None: continue
+                effects=sh._element.spPr.xpath('./a:effectLst')
+                require(len(effects)==1 and len(effects[0])==0 and not sh._element.xpath('./p:style | .//a:outerShdw | .//a:innerShdw | .//a:prstShdw | .//a:effectDag | .//a:scene3d | .//a:sp3d'),f'{sid}: cover must be flat without shadow or theme effects: {name}')
         if s['kind']!='cover':
             title,bar=shapes.get('title'),shapes.get('title-bar')
             require(title is not None and bar is not None,f'{sid}: title/bar missing')
